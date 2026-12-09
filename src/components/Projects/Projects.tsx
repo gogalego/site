@@ -4,7 +4,8 @@ import { FiExternalLink } from 'react-icons/fi'
 import TaskasIMG from '../../assets/images/taskasPreview.png'
 import DDrawerIMG from '../../assets/images/dDrawerPreview.gif'
 import CatCleanerIMG from '../../assets/images/catCleanerPreview.png'
-import GalegoToolsIMG from '../../assets/images/galegotools.png'   
+import GalegoToolsIMG from '../../assets/images/galegotools.png'
+import LotrOrIkeaIMG from '../../assets/images/lotrOrIkeaPreview.png'
 
 const projects = [
   {
@@ -46,6 +47,16 @@ const projects = [
     image: GalegoToolsIMG,
     objectFit: 'cover',
     buttonLabel: 'Website'
+  },
+  {
+    id: 5,
+    title: 'Lord of the Rings or IKEA',
+    description: 'A quiz game: is this word from Lord of the Rings or IKEA?',
+    technologies: ['React', 'Vite'],
+    liveUrl: 'https://lotr-or-ikea.gogalego.com',
+    image: LotrOrIkeaIMG,
+    objectFit: 'cover',
+    buttonLabel: 'Play'
   },
 ] 
 
