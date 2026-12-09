@@ -15,8 +15,18 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   text-align: left;
-  margin-bottom: 12px;
+  margin-bottom: 32px;
   color: var(--paper);
+}
+
+.work-experience-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  background: var(--honey);
+  border-radius: 2px;
+  margin-top: 14px;
 }
 
 .work-experience-lede {
@@ -40,21 +50,21 @@
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 32px;
-  padding: 32px 8px;
+  padding: 32px 16px 32px 24px;
   background: transparent;
   border: none;
+  border-left: 3px solid transparent;
   border-bottom: 1px solid var(--border-color);
   border-radius: 0;
   margin: 0;
-  transition: background var(--transition-normal);
+  transition: background var(--transition-normal), border-left-color var(--transition-normal);
 }
 
 .work-experience-item:hover {
   background: rgba(143, 140, 255, 0.05);
+  border-left-color: var(--iris);
   transform: none;
   box-shadow: none;
-  border-color: var(--border-color);
-  border-bottom-color: var(--border-color);
 }
 
 .work-experience-item::before {
@@ -62,8 +72,11 @@
 }
 
 .work-experience-item:first-child {
-  border-left: 3px solid var(--honey);
-  padding-left: 24px;
+  border-left-color: var(--honey);
+}
+
+.work-experience-item:first-child:hover {
+  border-left-color: var(--honey);
 }
 
 .work-experience-header {
@@ -146,7 +159,7 @@
   .work-experience-item {
     grid-template-columns: 1fr;
     gap: 8px;
-    padding: 28px 4px;
+    padding: 28px 12px 28px 16px;
   }
 
   .work-experience-item:first-child {
