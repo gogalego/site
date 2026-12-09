@@ -3,18 +3,12 @@ import React, { useState, useEffect } from 'react'
 import './navigation.css'
 import { FiMenu } from 'react-icons/fi'
 import { IoMdClose } from 'react-icons/io'
-
-const links = [
-  { href: '#home', label: 'Home', index: '01' },
-  { href: '#about', label: 'About', index: '02' },
-  { href: '#workExperience', label: 'Work Experience', index: '03' },
-  { href: '#projects', label: 'Projects', index: '04' },
-]
+import { navLinks } from '../../constants'
 
 const Navigation = () => {
   const [open, setOpen] = useState(false)
 
-  // Handle ESC key press and body scroll
+  // Handle ESC key press and body scroll without jumping scroll position
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && open) {
@@ -25,22 +19,13 @@ const Navigation = () => {
     if (open) {
       document.addEventListener('keydown', handleEscKey)
       document.body.classList.add('navigation-open')
-      document.body.style.overflow = 'hidden'
-      document.body.style.position = 'fixed'
-      document.body.style.width = '100%'
     } else {
       document.body.classList.remove('navigation-open')
-      document.body.style.overflow = ''
-      document.body.style.position = ''
-      document.body.style.width = ''
     }
 
     return () => {
       document.removeEventListener('keydown', handleEscKey)
       document.body.classList.remove('navigation-open')
-      document.body.style.overflow = ''
-      document.body.style.position = ''
-      document.body.style.width = ''
     }
   }, [open])
 
@@ -73,9 +58,9 @@ const Navigation = () => {
       </a>
 
       <nav className="navigation-inline" aria-label="Primary">
-        {links.map((link) => (
+        {navLinks.map((link) => (
           <a key={link.href} href={link.href} className="navigation-inline-link">
-            {link.label}
+            {link.title}
           </a>
         ))}
       </nav>
@@ -105,16 +90,17 @@ const Navigation = () => {
             <div className="navigation-header">
               <span className="navigation-shelf-label">Menu</span>
               <button
+                type="button"
                 className="navigation-close"
                 onClick={closeDrawer}
                 aria-label="Close navigation menu"
               >
-                <IoMdClose />
+                <IoMdClose aria-hidden="true" />
               </button>
             </div>
 
             <div className="navigation-links">
-              {links.map((link) => (
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -124,7 +110,7 @@ const Navigation = () => {
                   <span className="navigation-link-index" aria-hidden="true">
                     {link.index}
                   </span>
-                  <span className="navigation-link-text">{link.label}</span>
+                  <span className="navigation-link-text">{link.title}</span>
                 </a>
               ))}
             </div>
